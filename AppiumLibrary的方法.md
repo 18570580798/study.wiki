@@ -18,3 +18,8 @@ WM Swipe Down And Click Element   #下滑并点击元素
     \    ...    AND    Exit For Loop
     \    ...    ELSE    Swipe By Percent    50    80    50
     \    ...    20    1000
+
+ELE Add Goods
+    [Arguments]    @{list}
+    : FOR    ${i}    IN    @{list}
+    \    WM Swipe Down And Click Element    //android.widget.TextView[@text=\"${i}\"]/..//android.widget.ImageView[@resource-id="com.jingdong.pdj:id/iv_goods_add"]
