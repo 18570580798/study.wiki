@@ -4,3 +4,5 @@ ctrl+f: xpath手写：//td[contains(text(),"操作员")]
 xpath定位单元格： //form[@id='form2']//tbody//tr[1]/td[2]
 
 App的xpath: //android.widget.TextView[@text=\"${i}\"]/..//android.widget.ImageView[@resource-id="com.jingdong.pdj:id/iv_goods_add"] 根据文本找父级，再找子级
+
+先根据文本找父级，再找兄弟，再找子级： //span[text()="中号购物袋."]/../following-sibling::wx-view//wx-button[@class="shopping-bag-item-btn-plus"][1]
