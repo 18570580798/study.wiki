@@ -6,6 +6,11 @@ from selenium.common.exceptions import *
 def getWebdriver(alias='AppiumLibrary'):
     applib=BuiltIn().get_library_instance(alias)
     return applib._current_application()
+
+def Mouse_Over(locator):
+    driver=getWebdriver('SeleniumLibrary')
+    mouse=locator
+    ActionChains(driver).move_to_element(mouse).perform()
 	
 def excute_js(js):
     applib = BuiltIn().get_library_instance('AppiumLibrary')
