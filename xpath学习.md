@@ -8,3 +8,5 @@ App的xpath: //android.widget.TextView[@text=\"${i}\"]/..//android.widget.ImageV
 先根据文本找父级，再找兄弟，再找子级： //span[text()="中号购物袋."]/../following-sibling::wx-view//wx-button[@class="shopping-bag-item-btn-plus"][1]
 
 //android.widget.TextView[@text=\"请输入支付密码"\]/../../android.widget.LinearLayout[1]/android.widget.RelativeLayout[2]
+
+//android.widget.LinearLayout/*[last()]/android.widget.TextView[contains(@text,"沃尔玛")]
