@@ -10,3 +10,10 @@ App的xpath: //android.widget.TextView[@text=\"${i}\"]/..//android.widget.ImageV
 //android.widget.TextView[@text=\"请输入支付密码"\]/../../android.widget.LinearLayout[1]/android.widget.RelativeLayout[2]
 
 //android.widget.LinearLayout/*[last()]/android.widget.TextView[contains(@text,"沃尔玛")]
+
+//div[text()="23409180010000260921"]/ancestor::div[position()=4]//div[contains(text(),"订")][contains(text(),"单")][contains(text(),"号：")]/following-sibling::div
+
+
+//div[text()="23409180010000260566"]/ancestor::div[position()=4]//div[contains(text(),"发")][contains(text(),"票")]/following-sibling::div
+
+
