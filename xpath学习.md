@@ -17,3 +17,8 @@ App的xpath: //android.widget.TextView[@text=\"${i}\"]/..//android.widget.ImageV
 //div[text()="23409180010000260566"]/ancestor::div[position()=4]//div[contains(text(),"发")][contains(text(),"票")]/following-sibling::div
 
 
+//android.widget.ScrollView/../following-sibling::android.widget.LinearLayout//android.widget.Button[2]
+
+
+
+
