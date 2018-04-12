@@ -19,6 +19,8 @@ App的xpath: //android.widget.TextView[@text=\"${i}\"]/..//android.widget.ImageV
 
 //android.widget.ScrollView/../following-sibling::android.widget.LinearLayout//android.widget.Button[2]
 
+同级并列：descendant, 例如 /descendant::wx-text[@class="itemDesc"][2]
+
 
 
 
