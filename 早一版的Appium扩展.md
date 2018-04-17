@@ -163,7 +163,7 @@ def select_window_by_name1(name):
             print "Next"
 
 
-def select_window_by_name2(name):
+def select_mp_window_by_route_name(name):
     driver=getWebdriver()
     index=0
     window_infos=[]
