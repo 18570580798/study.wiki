@@ -21,6 +21,9 @@ App的xpath: //android.widget.TextView[@text=\"${i}\"]/..//android.widget.ImageV
 
 同级并列：descendant, 例如 /descendant::wx-text[@class="itemDesc"][2]
 
+移除属性： document.getElementsByTagName("wx-input")[0].removeAttribute('type')
+document.getElementsByTagName("wx-input")[0].value="322223322323"
+
 
 
 
