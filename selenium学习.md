@@ -25,3 +25,70 @@ class config(object):
         return self.config.get(section, option)  
 
 
+
+# coding=utf-8
+from selenium import webdriver
+from ITFramework import config,ITFrameworks
+from time import sleep
+from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support.ui import Select
+from selenium.webdriver.common.action_chains import ActionChains
+import os,pymongo
+
+def read(driver,section, option):  
+    cf = config(driver)  
+    os.chdir(os.path.dirname(__file__))
+    config=cf.config(r'./GDSNconfig.ini')
+    data=cf.read_config(section, option)
+    return data
+
+def mongodb_update(driver,document=None,post=None):     
+    client = pymongo.MongoClient('mongodb://gdsn:gdsn1@TSTVR600004:27017/')
+    db = client['gdsn']    
+    col = db[document]
+    return col.update_many(*post) 
+
+
+#coding=utf-8
+from selenium import webdriver
+import module.business_keyword as bk
+from GDSN.module.ITFramework import config,ITFrameworks
+import unittest,re,os,time
+from time import sleep
+from selenium.webdriver.support.ui import Select
+from selenium.webdriver.support.wait import WebDriverWait
+class commodity_item_changes(unittest.TestCase):
+#    def setUp(self):
+#       self.driver=webdriver.Chrome(executable_path=r"C:\Users\vn0hzdf\workspace2\webSelenium\bin\chromedriver.cmd")
+#       self.driver.maximize_window()
+       
+    def test_item_change_query1(self):
+        """旧品维护单个条件查询"""
+        driver=self.driver
+        fr=ITFrameworks(self.driver)
+        fr.wait(10)
+        os.chdir(os.path.dirname(__file__)) #设置文件当前的活动目录
+        self.config=config(r'./module/GDSNconfig.ini')
+        user_p_assistant=self.config.read_config('user','user_p_assistant')
+        passwd_p_assistant=self.config.read_config('user','passwd_p_assistant')
+        V6=self.config.read_config('item_change','V6')
+        V6_many=self.config.read_config('item_change','V6_many')
+        upc=self.config.read_config('item_change','upc')
+        upc_many=self.config.read_config('item_change','upc_many')
+        DeptNo=self.config.read_config('item_change','DeptNo')
+        DeptNo_many=self.config.read_config('item_change','DeptNo_many')
+        itemNo=self.config.read_config('item_change','itemNo')
+        itemNo_many=self.config.read_config('item_change','itemNo_many')
+        startDate=self.config.read_config('item_change','startDate')
+        endDate=str(time.strftime('%Y-%m-%d'))
+        bk.login(self.driver,user_p_assistant,passwd_p_assistant)#登录
+        sleep(1)
+        bk.menu_select(self.driver,u"商品管理",u"旧品维护")
+        """旧品维护单个条件查询，V6查询"""
+        sleep(1)
+        fr.click("css=>[id='queryBtn_change']")#点击查询商品
+        bk.commodity_query(self.driver, txtVendor=V6)#单条件V6查询
+        sleep(1)
+        self.assertEqual("1",driver.find_element_by_xpath("//table/tbody/tr[1]/td[1]").text,"旧品维护单个条件查询，V6查询失败")
+        sleep(1)
+
