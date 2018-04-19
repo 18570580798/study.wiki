@@ -106,6 +106,75 @@ def unbundling(driver,vendor_nbr=None,supplier_name=None,GLN_no=None):
     WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_css_selector('button[onclick="unbind()"]'))
     driver.find_element_by_css_selector('button[onclick="unbind()"]').click()#点击解除绑定
 
+def accuracy_rate_report_query(driver,num=None,verdorNbr=None,text=None,deptNbr=None,txtDealTime=["",""]):
+    fr=ITFrameworks(driver)
+    fr.wait(10)
+    if num==1:
+        WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_xpath('//div[@class="form-group"]/input['+str(num)+']'))
+        sleep(1)
+        driver.find_element_by_xpath('//div[@class="form-group"]/input['+str(num)+']').click()
+        if verdorNbr!=None:
+            fr.input_clear('css=>[id="verdorNbr"]')
+            fr.input_text("css=>[id='verdorNbr']",verdorNbr)#输入供应商号
+    if num==2:
+        WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_xpath('//div[@class="form-group"]/input['+str(num)+']'))
+        sleep(1)
+        driver.find_element_by_xpath('//div[@class="form-group"]/input['+str(num)+']').click()        
+        if text!=None:
+            Select(driver.find_element_by_id("selectDivs")).select_by_visible_text(text)
+    if num==3:
+        WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_xpath('//div[@class="form-group"]/input['+str(num)+']'))
+        driver.find_element_by_xpath('//div[@class="form-group"]/input['+str(num)+']').click()
+        if deptNbr!=None:
+            WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_id("verdorNbr"))
+            fr.input_clear('css=>[id="verdorNbr"]')
+            fr.input_text('css=>[id="verdorNbr"]',deptNbr)
+    if txtDealTime!=["",""]:
+        WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_id("startDate"))
+        driver.find_element_by_id("startDate").click
+        driver.find_element_by_id("startDate").send_keys(txtDealTime[0])#开始时间
+        driver.find_element_by_id("endDate").click
+        driver.find_element_by_id("endDate").send_keys(txtDealTime[1])#结束时间
+    WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_xpath('//button[text()="查询"]'))
+    driver.find_element_by_xpath('//button[text()="查询"]').click()   
+
+def batch_decide(driver,num=None,text=None):
+    """批量决策"""
+    fr=ITFrameworks(driver)
+    fr.wait(10)   
+    fr.click('xpath=>//tbody/tr[1]/td[2]/input')#选中第一条数据
+    fr.click('xpath=>//tbody/tr[2]/td[2]/input')#选中第二条数据
+    if num==5:
+        fr.click('xpath=>//*[@class="clearfix"]/div['+str(num)+']//button')#3:批量修改;4:批量拒绝;5:批量接受  
+        fr.input_text('css=>textarea[id="rcptFeedbacks"]',text) 
+        js='document.getElementById("modal-batch-receipt").scrollTop=10000'
+        driver.execute_script(js)
+        sleep(1)        
+        fr.click('xpath=>//div[@id="modal-batch-receipt"]//button[text()="反馈结果"]')
+        fr.click('xpath=>//button[text()="确定"]')#点击确定、取消
+    if num==4 or num==3:
+        fr.click('xpath=>//*[@class="clearfix"]/div['+str(num)+']//button')#3:批量修改;4:批量拒绝;5:批量接受  
+        fr.input_text('css=>textarea[id="rcptFeedbacks"]',text) 
+        js='document.getElementById("modal-batch-receipt").scrollTop=10000'
+        driver.execute_script(js)
+        sleep(1)        
+        fr.click('xpath=>//div[@id="modal-batch-receipt"]//button[text()="反馈结果"]')
+    sleep(1)
+    WebDriverWait(driver,15).until(lambda driver:driver.find_element_by_css_selector('img[id="loadingImg"]').is_displayed()==False)
+    text=driver.find_element_by_css_selector('textarea[id="rcptResults"]').get_property('value') 
+    text=text.decode('utf-8')
+    for i in text: 
+        assert(u"执行成功" in i,"执行失败")           
+    js='document.getElementById("modal-batch-receipt").scrollTop=0'
+    driver.execute_script(js)
+    sleep(0.5)
+    assert driver.find_element_by_xpath('//div[text()="批量任务执行完成！"]').is_displayed()      
+    driver.find_element_by_class_name("messenger-close").click()
+    sleep(1)
+    driver.find_element_by_xpath("//div[@id='modal-batch-receipt']//button[@class='close']").click()
+    WebDriverWait(driver,10).until(lambda driver:driver.find_element_by_css_selector('img[id="loadingImg"]').is_displayed()==False)
+
+
 def mongodb_update(driver,document=None,post=None):     
     client = pymongo.MongoClient('mongodb://gdsn:gdsn1@TSTVR600004:27017/')
     db = client['gdsn']    
