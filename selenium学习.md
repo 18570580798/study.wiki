@@ -92,6 +92,31 @@ class commodity_item_changes(unittest.TestCase):
         self.assertEqual("1",driver.find_element_by_xpath("//table/tbody/tr[1]/td[1]").text,"旧品维护单个条件查询，V6查询失败")
         sleep(1)
 
+    def test_decide(self):
+        driver=self.driver
+        fr=ITFrameworks(self.driver)
+        fr.wait(10)
+        os.chdir(os.path.dirname(__file__)) #设置文件当前的活动目录
+        self.config=config(r'./module/GDSNconfig.ini')
+        user_p_assistant=self.config.read_config('user','user_p_assistant')
+        passwd_p_assistant=self.config.read_config('user','passwd_p_assistant')
+        V6=self.config.read_config('item_change_decide','V6')
+        upc=self.config.read_config('item_change_decide','upc')
+        upc1=int(upc)
+        bk.login(self.driver,user_p_assistant,passwd_p_assistant)
+        sleep(1)
+        bk.menu_select(self.driver,u"商品管理",u"旧品维护")
+        """决策接受"""
+        bk.mongodb_update(self.driver, document='item_change', post=({"UPC_NBR":upc1},{"$set":{"UPC_NBR":upc1,"WM_RECEIPT":"00-NEW","FEEDBACK_TYPE":"00-NEW"}}))
+        fr.click("css=>[id='queryBtn_change']")#点击查询
+        bk.commodity_query(driver,txtVendor=V6,txtUPC=upc,txtDealResult="未决策")
+        sleep(1)
+        bk.decide(self.driver,text1="接受",text2=u"产品还行")
+        sleep(1)       
+        fr.click("css=>[id='queryBtn_change']")#点击查询
+        bk.commodity_query(driver,txtDealResult="接受")
+        self.assertEqual(u"接受",driver.find_element_by_xpath("//table/tbody/tr[1]/td[6]").text,"决策接受失败")
+
   def tearDown(self):
         self.driver.quit()
     
