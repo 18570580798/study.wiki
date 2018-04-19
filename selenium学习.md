@@ -90,6 +90,22 @@ def commodity_query(driver,txtVendor=None,txtUPC=None,txtDept=None,txtItem=None,
     WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_class_name("btn-primary"))
     driver.find_element_by_class_name("btn-primary").click()#点击查询
 
+def unbundling(driver,vendor_nbr=None,supplier_name=None,GLN_no=None):
+    """供应商解绑"""
+    fr=ITFrameworks(driver)
+    fr.wait(10)
+    fr.click('css=>[id="unbindVendor"]')#点击GLN解绑按钮
+    fr.input_text('css=>[id="unVendorNbr"]',vendor_nbr)#输入V6
+    sleep(1)
+    WebDriverWait(driver,10).until(lambda driver:driver.find_element_by_css_selector('button[onclick="findVendor()"]'))
+    driver.find_element_by_css_selector('button[onclick="findVendor()"]').click()
+    suppliername=driver.find_element_by_css_selector('input[id="unVendorName"]').get_property('value')#获取V6对应的供应商名称
+    assert (supplier_name, suppliername, "供应商名称校验失败")
+    GLNno=driver.find_element_by_css_selector('input[id="unVendorGln"]').get_property('value')#获取V6对应的GLN号码
+    assert (GLN_no,GLNno)
+    WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_css_selector('button[onclick="unbind()"]'))
+    driver.find_element_by_css_selector('button[onclick="unbind()"]').click()#点击解除绑定
+
 def mongodb_update(driver,document=None,post=None):     
     client = pymongo.MongoClient('mongodb://gdsn:gdsn1@TSTVR600004:27017/')
     db = client['gdsn']    
