@@ -58,9 +58,9 @@ from time import sleep
 from selenium.webdriver.support.ui import Select
 from selenium.webdriver.support.wait import WebDriverWait
 class commodity_item_changes(unittest.TestCase):
-#    def setUp(self):
-#       self.driver=webdriver.Chrome(executable_path=r"C:\Users\vn0hzdf\workspace2\webSelenium\bin\chromedriver.cmd")
-#       self.driver.maximize_window()
+    def setUp(self):
+       self.driver=webdriver.Chrome(executable_path=r"C:\Users\vn0hzdf\workspace2\webSelenium\bin\chromedriver.cmd")
+       self.driver.maximize_window()
        
     def test_item_change_query1(self):
         """旧品维护单个条件查询"""
@@ -91,4 +91,11 @@ class commodity_item_changes(unittest.TestCase):
         sleep(1)
         self.assertEqual("1",driver.find_element_by_xpath("//table/tbody/tr[1]/td[1]").text,"旧品维护单个条件查询，V6查询失败")
         sleep(1)
+
+  def tearDown(self):
+        self.driver.quit()
+    
+ 
+if __name__ == "__main__":
+    unittest.main() 
 
