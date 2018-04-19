@@ -21,6 +21,7 @@ class config(object):
          self.config=ConfigParser.ConfigParser()
          self.config.read(filename)
     #读配置文件    
+
     def read_config(self,section, option):
         return self.config.get(section, option)  
 
@@ -41,6 +42,53 @@ def read(driver,section, option):
     config=cf.config(r'./GDSNconfig.ini')
     data=cf.read_config(section, option)
     return data
+
+def login(driver, username=None, password=None):
+    fr = ITFrameworks(driver)
+    fr.open(r"http://tstvr200000:8080/login.html")
+    fr.wait(3)
+    fr.click("css=>[id='loginBtn']")
+    sleep(1)
+    fr.input_clear('css=>[id="userid"]')
+    fr.input_text('css=>[id="userid"]', str(username))
+    fr.wait(3)
+    fr.input_text('css=>[id="pass"]', str(password))
+    fr.click('css=>[id="btnLogin"]')
+    sleep(1)
+
+def commodity_query(driver,txtVendor=None,txtUPC=None,txtDept=None,txtItem=None,txtDealTime=["",""],txtDealResult=None):
+    """商品相关信息查询"""
+    fr=ITFrameworks(driver)
+    fr.wait(10)
+    if txtVendor!=None:
+        WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_id("txtVendor"))
+        fr.input_text("css=>[id='txtVendor']",txtVendor)#输入V6
+    if txtUPC!=None:
+        if isinstance(txtUPC,tuple):
+            WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_id("txtUPC"))
+            fr.input_text("css=>[id='txtUPC']",txtUPC[0]+','+txtUPC[1])#输入UPC
+        else:
+            WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_id("txtUPC"))
+            fr.input_text("css=>[id='txtUPC']",txtUPC)#输入UPC
+    if txtDept!=None:
+        WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_id("txtDept"))
+        fr.input_text("css=>[id='txtDept']",txtDept)#输入部门号
+    if txtItem!=None:
+        WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_id("txtItem"))
+        fr.input_text("css=>[id='txtItem']",txtItem)#输入商品号
+    if txtDealTime!=["",""]:     
+        WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_id("startDate"))
+        driver.find_element_by_id("startDate").click
+        driver.find_element_by_id("startDate").send_keys(txtDealTime[0])#开始时间
+        driver.find_element_by_id("endDate").click
+        driver.find_element_by_id("endDate").send_keys(txtDealTime[1])#结束时间
+    if txtDealResult!=None:
+        WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_id("dealResult"))
+        sleep(1)
+        Select(driver.find_element_by_id("dealResult")).select_by_visible_text(txtDealResult)#选择决策结果
+    sleep(1)
+    WebDriverWait(driver,5).until(lambda driver:driver.find_element_by_class_name("btn-primary"))
+    driver.find_element_by_class_name("btn-primary").click()#点击查询
 
 def mongodb_update(driver,document=None,post=None):     
     client = pymongo.MongoClient('mongodb://gdsn:gdsn1@TSTVR600004:27017/')
