@@ -10,6 +10,28 @@ driver.find_element_by_css_selector('input[id="vendor_name"]').get_property('val
 3.get_attribute
 driver.find_element_by_xpath('//li[@id="product-table_previous"]').get_attribute('class')
 
+
+details=driver.find_element_by_xpath("//table[@id='orderLineTable']/thead/tr")
+            tds=details.find_elements_by_tag_name("td")
+            list_area1=[u"商品名","UPC",u"部门",u"细分类",u"规格",u"单价",u"库存",u"数量",u"已拣数量",u"定案数量"]
+            for j in range(len(tds)):
+                self.assertEqual(tds[j].text, list_area1[j])
+				
+text=driver.find_element_by_css_selector('textarea[id="rcptResults"]').get_property('value') 
+        print text
+        text=text.decode('utf-8')
+        for i in text:
+#            self.assertIn(u"执行成功",i,"执行失败")  
+            self.assertTrue(u"执行成功" in i,"执行失败")    
+
+			
+fr.click('xpath=>//*[@class="clearfix"]/div[2]//button')
+#        path=os.path.abspath(u"./data/supplier_GLN_banding.xlsx")
+#        print path
+#        fr.input_text('css=>[id="filepath"]',r'C:\Users\vn0hzdf\workspace2\webSelenium\TestCase\GDSN\data\supplier_GLN_banding.xlsx')
+#        sleep(3)
+#        driver.find_element_by_xpath('//div[@id="batch-vendor-gln"]//button[text()="确定"]').click()
+
 # coding=utf-8
 from selenium import webdriver
 from selenium.webdriver.common.action_chains import ActionChains
