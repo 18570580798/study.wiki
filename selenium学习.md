@@ -10,6 +10,12 @@ driver.find_element_by_css_selector('input[id="vendor_name"]').get_property('val
 3.get_attribute
 driver.find_element_by_xpath('//li[@id="product-table_previous"]').get_attribute('class')
 
+4.python+selenium 滑动滚动条的操作：
+target=driver.find_element_by_css_selector("div.bg-w.van-row>div:nth-child(15) div.m-t-5.c-3")       ###红色部分就是我们要定位的目标元素。
+driver.execute_script("arguments[0].scrollIntoView();", target)
+time.sleep(1)
+
+5.expected_conditions应用：
 EC.presence_of_element_located（）是确认元素是否已经出现了
 EC.element_to_be_clickable（）是确认元素是否是可点击的
 常用的判断条件：
