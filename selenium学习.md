@@ -10,6 +10,28 @@ driver.find_element_by_css_selector('input[id="vendor_name"]').get_property('val
 3.get_attribute
 driver.find_element_by_xpath('//li[@id="product-table_previous"]').get_attribute('class')
 
+EC.presence_of_element_located（）是确认元素是否已经出现了
+EC.element_to_be_clickable（）是确认元素是否是可点击的
+常用的判断条件：
+title_is 标题是某内容
+title_contains 标题包含某内容
+presence_of_element_located 元素加载出，传入定位元组，如(By.ID, 'p')
+visibility_of_element_located 元素可见，传入定位元组
+visibility_of 可见，传入元素对象
+presence_of_all_elements_located 所有元素加载出
+text_to_be_present_in_element 某个元素文本包含某文字
+text_to_be_present_in_element_value 某个元素值包含某文字
+frame_to_be_available_and_switch_to_it frame加载并切换
+invisibility_of_element_located 元素不可见
+element_to_be_clickable 元素可点击
+staleness_of 判断一个元素是否仍在DOM，可判断页面是否已经刷新
+element_to_be_selected 元素可选择，传元素对象
+element_located_to_be_selected 元素可选择，传入定位元组
+element_selection_state_to_be 传入元素对象以及状态，相等返回True，否则返回False
+element_located_selection_state_to_be 传入定位元组以及状态，相等返回True，否则返回False
+alert_is_present 是否出现Alert
+--------------------- 
+
 
 details=driver.find_element_by_xpath("//table[@id='orderLineTable']/thead/tr")
             tds=details.find_elements_by_tag_name("td")
